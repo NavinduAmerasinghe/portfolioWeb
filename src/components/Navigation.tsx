@@ -10,7 +10,11 @@ const navLinks = [
   { href: "#projects", label: "Projects" },
   { href: "#research", label: "Research" },
   { href: "#contact", label: "Contact" },
+  { href: "https://stories-by-navindu.vercel.app/", label: "Stories", external: true },
 ];
+
+const externalProps = (external?: boolean) =>
+  external ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -48,6 +52,7 @@ const Navigation = () => {
               <a
                 key={link.href}
                 href={link.href}
+                {...externalProps(link.external)}
                 className="text-muted-foreground hover:text-primary transition-colors duration-200 text-sm font-medium"
               >
                 {link.label}
@@ -76,6 +81,7 @@ const Navigation = () => {
                 <a
                   key={link.href}
                   href={link.href}
+                  {...externalProps(link.external)}
                   className="text-foreground hover:text-primary transition-colors duration-200 text-lg font-medium"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >

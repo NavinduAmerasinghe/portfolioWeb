@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowDown, Github, Linkedin, Mail, PenLine } from "lucide-react";
+import { ArrowDown, BookOpen, Github, Linkedin, Mail, PenLine } from "lucide-react";
 import profilePhoto from "@/assets/profile-photo.jpg";
 import resume from "@/assets/CV_NavinduAmerasinghe.pdf";
 
@@ -97,6 +97,15 @@ const HeroSection = () => {
                 aria-label="Blog"
               >
                 <PenLine size={20} />
+              </a>
+              <a
+                href="https://stories-by-navindu.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 rounded-full bg-secondary hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                aria-label="Stories"
+              >
+                <BookOpen size={20} />
               </a>
 
             </div>
