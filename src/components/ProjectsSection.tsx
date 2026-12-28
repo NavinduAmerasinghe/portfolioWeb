@@ -10,6 +10,7 @@ import rp from "./images/rp.png";
 import emotepulse from "./images/emotepulse.png";
 import visa from "./images/visa.png";
 import xray from "./images/xray.png";
+import aiko from "./images/aiko.svg";
 
 
 type Project = {
@@ -24,6 +25,26 @@ type Project = {
 };
 
 const projects: Project[] = [
+  {
+    title: "AIKO – AI-Driven Traffic Analytics",
+    description:
+      "A research project by Tampere University, TAMK and Fintraffic. I built an open-source MLOps pipeline that turns Finnish road sensor data into short-term traffic forecasts, with a Bronze–Silver–Gold data architecture, tracked and versioned models, and dashboards for exploring the results.",
+    technologies: [
+      "Python",
+      "PySpark",
+      "Delta Lake",
+      "SeaweedFS",
+      "LightGBM",
+      "MLflow",
+      "Grafana",
+      "Docker",
+      "React",
+      "TypeScript",
+    ],
+    image: aiko,
+    featured: true,
+    category: "AI/ML",
+  },
   {
     title: "Wildlife Collision Prevention MLOps Platform",
     description: `
@@ -155,7 +176,23 @@ technologies: [
     featured: false,
     category: "AI/ML",
   },
-
+  {
+    title: "Secure AI Programming Assistant for Vulnerability Detection",
+    description:
+      "A full-stack application where developers upload code and receive vulnerability analysis and secure coding recommendations. Combines static analysis tools, a retrieval-based knowledge system and a DevSecOps pipeline.",
+    technologies: ["React", "Node.js", "RAG", "Semgrep", "Bandit", "Docker", "CI/CD"],
+    github: "https://github.com/NavinduAmerasinghe/secure-ai-assistant",
+    featured: false,
+    category: "AI/ML",
+  },
+  {
+    title: "MLOps Pipeline for Climate Forecasting & DataOps Automation",
+    description:
+      "An end-to-end pipeline with full data and model versioning, automated training and validation through CI/CD, and time-series models with engineered features.",
+    technologies: ["DVC", "MLflow", "GitHub Actions", "Python", "Scikit-learn", "Docker"],
+    featured: false,
+    category: "AI/ML",
+  },
 ];
 
 const ProjectsSection = () => {

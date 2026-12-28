@@ -7,27 +7,27 @@ import { Send, Mail, MapPin, Phone } from "lucide-react";
 
 const ContactSection = () => {
   const { toast } = useToast();
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     message: "",
   });
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  // Opens the visitor's email app with the message filled in.
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
 
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    const subject = encodeURIComponent(`Website message from ${formData.name}`);
+    const body = encodeURIComponent(
+      `${formData.message}\r\n\r\n${formData.name}\r\n${formData.email}`
+    );
+    window.location.href = `mailto:navinduamerasinghe@gmail.com?subject=${subject}&body=${body}`;
 
     toast({
-      title: "Message sent!",
-      description: "Thanks for reaching out. I'll get back to you soon!",
+      title: "Opening your email app",
+      description:
+        "Press send there to finish. If nothing opens, write to navinduamerasinghe@gmail.com.",
     });
-
-    setFormData({ name: "", email: "", message: "" });
-    setIsSubmitting(false);
   };
 
   const handleChange = (
@@ -171,16 +171,9 @@ const ContactSection = () => {
                 variant="hero"
                 size="lg"
                 className="w-full"
-                disabled={isSubmitting}
               >
-                {isSubmitting ? (
-                  "Sending..."
-                ) : (
-                  <>
-                    <Send size={18} />
-                    Send Message
-                  </>
-                )}
+                <Send size={18} />
+                Write Email
               </Button>
             </form>
           </div>

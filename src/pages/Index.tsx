@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
+import ExperienceSection from "@/components/ExperienceSection";
 import ServicesSection from "@/components/ServicesSection";
 import QualificationSection from "@/components/QualificationSection";
 import SkillsSection from "@/components/SkillsSection";
@@ -22,6 +23,7 @@ const Index = () => {
       <main>
         <HeroSection />
         <AboutSection />
+        <ExperienceSection />
         <ServicesSection />
         <QualificationSection />
         <SkillsSection />

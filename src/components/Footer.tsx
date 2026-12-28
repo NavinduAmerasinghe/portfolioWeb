@@ -55,7 +55,7 @@ const Footer = () => {
           </div>
 
           <div className="flex items-center gap-1 text-sm text-muted-foreground">
-           Created By © Navindu Amerasinghe. 2022 All right reserved
+           Created By © Navindu Amerasinghe. {currentYear} All rights reserved
             {/* <span className="font-mono text-primary ml-1">{"</>"}</span> */}
           </div>
         </div>

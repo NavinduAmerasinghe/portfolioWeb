@@ -1,52 +1,114 @@
-import { Code2, Database, Cloud, Wrench, Layout, Brain, Smartphone } from "lucide-react";
+import { Brain, Cloud, Code2, Database, Layout, Server, Smartphone, Workflow, Wrench } from "lucide-react";
 
 const skillCategories = [
   {
-    title: "Programming Languages & Frameworks",
+    title: "Programming Languages",
     icon: Code2,
     skills: [
       "Python",
+      "JavaScript (ES6+)",
+      "TypeScript",
       "Java",
-      "JavaScript",
-      "Spring Boot",
+      "PHP",
+    ],
+  },
+  {
+    title: "Frontend Development",
+    icon: Layout,
+    skills: [
       "React",
-      "Node.js",
-      "Express.js",
+      "Next.js",
+      "Vue.js",
       "Angular",
       "Redux",
-      "PHP (Laravel)",
+      "HTML",
+      "CSS / SCSS",
+    ],
+  },
+  {
+    title: "Backend & APIs",
+    icon: Server,
+    skills: [
+      "Node.js",
+      "Express.js",
+      "Spring Boot",
+      "C# / .NET",
+      "Laravel",
+      "REST APIs",
+    ],
+  },
+  {
+    title: "MLOps & Data",
+    icon: Workflow,
+    skills: [
+      "MLflow",
+      "DVC",
+      "PySpark",
+      "Delta Lake",
+      "DataOps",
+      "ModelOps",
     ],
   },
   {
     title: "Machine Learning & AI",
     icon: Brain,
     skills: [
-      "Neural Networks (ANN)",
-      "Convolutional Neural Networks (CNN)",
-      "Recurrent Neural Networks (RNN)",
       "TensorFlow",
       "PyTorch",
+      "Scikit-learn",
+      "Pandas",
+      "ANN / CNN / RNN",
+      "Time-series modeling",
+      "RAG",
+      "LLM integration",
+    ],
+  },
+  {
+    title: "Cloud & DevOps",
+    icon: Cloud,
+    skills: [
+      "Azure",
+      "AWS",
+      "Docker",
+      "Kubernetes",
+      "GitHub Actions",
+      "GitHub / GitLab",
+      "CI/CD",
+    ],
+  },
+  {
+    title: "Databases",
+    icon: Database,
+    skills: [
+      "SQL",
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB",
+      "Redis",
+      "Firebase",
     ],
   },
   {
     title: "Mobile Development",
     icon: Smartphone,
-    skills: ["React Native", "Flutter"],
-  },
-  {
-    title: "Databases",
-    icon: Database,
-    skills: ["SQL Developer", "MySQL", "MongoDB", "Firebase"],
-  },
-  {
-    title: "Cloud & DevOps",
-    icon: Cloud,
-    skills: ["Azure", "Docker", "Kubernetes", "GitHub/GitLab", "CI/CD"],
+    skills: [
+      "React Native",
+      "Flutter",
+    ],
   },
   {
     title: "Platforms & Other Areas",
     icon: Wrench,
-    skills: ["Linux", "Arduino IDE", "Raspberry Pi", "IoT", "Agile", "SDLC"],
+    skills: [
+      "Linux",
+      "Arduino IDE",
+      "Raspberry Pi",
+      "IoT",
+      "Agile / Scrum",
+      "SDLC",
+      "Jira",
+      "Figma",
+    ],
   },
 ];
 
@@ -63,7 +125,7 @@ const SkillsSection = () => {
             Technical <span className="text-gradient">Skills</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            A focused set of skills across software engineering, AI, cloud, and embedded systems.
+            A focused set of skills across software engineering, AI, MLOps, cloud, and embedded systems.
           </p>
           <div className="w-20 h-1 bg-gradient-primary mx-auto mt-4 rounded-full" />
         </div>

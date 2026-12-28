@@ -37,6 +37,9 @@ const HeroSection = () => {
               </span>
               <br />
               <span className="text-muted-foreground">Software Engineer</span>
+              <span className="block mt-3 text-xl md:text-2xl font-semibold text-primary">
+                AI/ML & MLOps Engineer
+              </span>
             </h1>
 
 

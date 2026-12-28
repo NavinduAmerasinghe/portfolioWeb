@@ -60,10 +60,11 @@ const AboutSection = () => {
               </p>
 
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Currently pursuing my MSc in Software, Web & Cloud Technologies
-                in Finland, I’m actively exploring opportunities to grow as an
-                engineer while contributing to innovative and impactful
-                projects.
+                I’m pursuing my MSc in Software, Web & Cloud Technologies at
+                Tampere University, where I also work as a Research Assistant on
+                AIKO, an AI-driven traffic analytics project with TAMK and
+                Fintraffic. My research interests are DataOps, MLOps and data
+                management for AI-based systems.
               </p>
             </div>
 
@@ -75,35 +76,35 @@ const AboutSection = () => {
 
                   <div className="flex justify-between py-2 border-b border-border gap-6">
                     <span className="text-primary">location</span>
-                    <span className="text-foreground whitespace-nowrap">
+                    <span className="text-foreground text-right lg:whitespace-nowrap">
                       "Tampere, Finland"
                     </span>
                   </div>
 
                   <div className="flex justify-between py-2 border-b border-border gap-6">
                     <span className="text-primary">education</span>
-                    <span className="text-foreground whitespace-nowrap">
+                    <span className="text-foreground text-right lg:whitespace-nowrap">
                       "MSc Software, Web & Cloud (TAU)"
                     </span>
                   </div>
 
                   <div className="flex justify-between py-2 border-b border-border gap-6">
                     <span className="text-primary">focus</span>
-                    <span className="text-foreground whitespace-nowrap">
-                      "AI · Full-Stack · Cloud"
+                    <span className="text-foreground text-right lg:whitespace-nowrap">
+                      "MLOps · AI · Full-Stack"
                     </span>
                   </div>
 
                   <div className="flex justify-between py-2 border-b border-border gap-6">
                     <span className="text-primary">experience</span>
-                    <span className="text-foreground whitespace-nowrap">
-                      "Industry & Academic Projects"
+                    <span className="text-foreground text-right lg:whitespace-nowrap">
+                      "Industry & Academic Research"
                     </span>
                   </div>
 
                   <div className="flex justify-between py-2 gap-6">
                     <span className="text-primary">status</span>
-                    <span className="text-accent whitespace-nowrap">
+                    <span className="text-accent text-right lg:whitespace-nowrap">
                       "Open to Opportunities"
                     </span>
                   </div>
