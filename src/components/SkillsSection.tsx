@@ -1,9 +1,12 @@
 import { Brain, Cloud, Code2, Database, Layout, Server, Smartphone, Workflow, Wrench } from "lucide-react";
+import Section from "@/components/Section";
+import { cn } from "@/lib/utils";
 
 const skillCategories = [
   {
     title: "Programming Languages",
     icon: Code2,
+    color: "bg-sky",
     skills: [
       "Python",
       "JavaScript (ES6+)",
@@ -15,6 +18,7 @@ const skillCategories = [
   {
     title: "Frontend Development",
     icon: Layout,
+    color: "bg-sky",
     skills: [
       "React",
       "Next.js",
@@ -28,6 +32,7 @@ const skillCategories = [
   {
     title: "Backend & APIs",
     icon: Server,
+    color: "bg-sky",
     skills: [
       "Node.js",
       "Express.js",
@@ -40,6 +45,7 @@ const skillCategories = [
   {
     title: "MLOps & Data",
     icon: Workflow,
+    color: "bg-primary",
     skills: [
       "MLflow",
       "DVC",
@@ -52,6 +58,7 @@ const skillCategories = [
   {
     title: "Machine Learning & AI",
     icon: Brain,
+    color: "bg-primary",
     skills: [
       "TensorFlow",
       "PyTorch",
@@ -66,6 +73,7 @@ const skillCategories = [
   {
     title: "Cloud & DevOps",
     icon: Cloud,
+    color: "bg-primary",
     skills: [
       "Azure",
       "AWS",
@@ -79,6 +87,7 @@ const skillCategories = [
   {
     title: "Databases",
     icon: Database,
+    color: "bg-violet",
     skills: [
       "SQL",
       "PostgreSQL",
@@ -91,6 +100,7 @@ const skillCategories = [
   {
     title: "Mobile Development",
     icon: Smartphone,
+    color: "bg-violet",
     skills: [
       "React Native",
       "Flutter",
@@ -99,6 +109,7 @@ const skillCategories = [
   {
     title: "Platforms & Other Areas",
     icon: Wrench,
+    color: "bg-violet",
     skills: [
       "Linux",
       "Arduino IDE",
@@ -112,54 +123,27 @@ const skillCategories = [
   },
 ];
 
-const SkillsSection = () => {
-  return (
-    <section id="skills" className="py-20 lg:py-32 bg-secondary/30 relative">
-      <div className="absolute right-0 top-10 code-decoration">
-        {/* {"const skills = [...]"} */}
-      </div>
-
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Technical <span className="text-gradient">Skills</span>
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            A focused set of skills across software engineering, AI, MLOps, cloud, and embedded systems.
-          </p>
-          <div className="w-20 h-1 bg-gradient-primary mx-auto mt-4 rounded-full" />
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-          {skillCategories.map((category, index) => (
-            <div
-              key={category.title}
-              className="bg-card rounded-xl p-6 border border-border shadow-card hover:shadow-glow transition-all duration-300 hover:-translate-y-1"
-              style={{ animationDelay: `${index * 0.1}s` }}
+const SkillsSection = () => (
+  <Section id="skills" title="Technical skills" tinted stacked>
+    <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {skillCategories.map(({ title, icon: Icon, color, skills }) => (
+        <li key={title} className="panel p-6">
+          <div className="flex items-center gap-3">
+            <span
+              className={cn(
+                "grid h-10 w-10 shrink-0 place-items-center rounded-md text-primary-foreground shadow-[inset_0_1px_0_hsl(0_0%_100%/0.4),0_3px_0_hsl(220_30%_4%)]",
+                color
+              )}
             >
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-2 rounded-lg bg-primary/10">
-                  <category.icon className="w-5 h-5 text-primary" />
-                </div>
-                <h3 className="font-semibold text-lg">{category.title}</h3>
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="px-3 py-1 bg-secondary text-secondary-foreground rounded-full text-sm font-medium hover:bg-primary hover:text-primary-foreground transition-colors duration-200"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+              <Icon size={20} aria-hidden="true" />
+            </span>
+            <h3 className="text-lg font-bold leading-snug">{title}</h3>
+          </div>
+          <p className="mt-4 text-muted-foreground">{skills.join(", ")}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+);
 
 export default SkillsSection;

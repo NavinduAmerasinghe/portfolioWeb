@@ -1,104 +1,94 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { ExternalLink, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
 
 const navLinks = [
   { href: "#about", label: "About" },
   { href: "#experience", label: "Experience" },
-  { href: "#services", label: "Services" },
-  { href: "#qualification", label: "Qualification" },
-  { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
   { href: "#research", label: "Research" },
-  { href: "#contact", label: "Contact" },
-  { href: "https://stories-by-navindu.vercel.app/", label: "Stories", external: true },
+  { href: "#skills", label: "Skills" },
+  { href: "#qualification", label: "Education" },
+  { href: "#services", label: "Services" },
 ];
 
-const externalProps = (external?: boolean) =>
-  external ? { target: "_blank", rel: "noopener noreferrer" } : {};
+const storiesUrl = "https://stories-by-navindu.vercel.app/";
 
 const Navigation = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-background/80 backdrop-blur-lg shadow-card border-b border-border"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="container mx-auto px-6">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
-          <a
-            href="#"
-            className="font-mono text-lg font-bold text-gradient"
-          >
-            {"Navindu Amerasinghe"}
+    <header className="sticky top-0 z-50 border-b bg-background">
+      <nav aria-label="Main" className="mx-auto max-w-6xl px-6">
+        <div className="flex h-16 items-center justify-between gap-6">
+          <a href="#" className="whitespace-nowrap font-display text-lg font-bold text-brand">
+            Navindu Amerasinghe
           </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-5 xl:gap-8">
+          <div className="hidden items-center gap-6 lg:flex">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                {...externalProps(link.external)}
-                className="text-muted-foreground hover:text-primary transition-colors duration-200 text-sm font-medium"
+                className="text-base font-medium text-muted-foreground hover:text-primary"
               >
                 {link.label}
               </a>
             ))}
-            <Button variant="hero" size="sm" asChild>
-              <a href="#contact">Let's Talk</a>
+            <a
+              href={storiesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-base font-medium text-muted-foreground hover:text-primary"
+            >
+              Stories
+              <ExternalLink size={14} aria-hidden="true" />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+            <Button size="sm" asChild>
+              <a href="#contact">Contact</a>
             </Button>
           </div>
 
-          {/* Mobile Menu Button */}
           <button
-            className="lg:hidden p-2 text-foreground"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle menu"
+            type="button"
+            className="-mr-2 p-2 text-foreground lg:hidden"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
           >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {open ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
 
-        {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-          <div className="lg:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-lg border-b border-border animate-fade-in">
-            <div className="flex flex-col items-center gap-4 py-6">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  {...externalProps(link.external)}
-                  className="text-foreground hover:text-primary transition-colors duration-200 text-lg font-medium"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
+        {open && (
+          <ul id="mobile-menu" className="border-t py-3 lg:hidden">
+            {[...navLinks, { href: "#contact", label: "Contact" }].map((link) => (
+              <li key={link.href}>
+                <a href={link.href} onClick={close} className="block py-2.5 text-lg font-medium text-foreground">
                   {link.label}
                 </a>
-              ))}
-              <Button variant="hero" size="default" asChild>
-                <a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>
-                  Let's Talk
-                </a>
-              </Button>
-            </div>
-          </div>
+              </li>
+            ))}
+            <li>
+              <a
+                href={storiesUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={close}
+                className="flex items-center gap-2 py-2.5 text-lg font-medium text-foreground"
+              >
+                Stories
+                <ExternalLink size={16} aria-hidden="true" />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+          </ul>
         )}
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 };
 

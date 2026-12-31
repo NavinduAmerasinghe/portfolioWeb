@@ -1,67 +1,25 @@
-import { BookOpen, Github, Linkedin, PenLine, Heart } from "lucide-react";
+const links = [
+  { label: "GitHub", href: "https://github.com/NavinduAmerasinghe" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/navindu-amerasinghe/" },
+  { label: "Blog", href: "https://medium.com/@navinduamerasinghe" },
+  { label: "Stories", href: "https://stories-by-navindu.vercel.app/" },
+];
 
-const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
-  return (
-    <footer className="py-8 border-t border-border">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="font-mono text-sm text-muted-foreground">
-            <span className="text-primary">{"<"}</span>
-            Navindu Amerasinghe (Developer)
-            <span className="text-primary">{" />"}</span>
-            <span className="mx-2">•</span>
-            {currentYear}
-          </div>
-
-          <div className="flex items-center gap-4">
-            <a
-              href="https://github.com/NavinduAmerasinghe"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
-              aria-label="GitHub"
-            >
-              <Github size={18} />
+const Footer = () => (
+  <footer className="border-t bg-background py-8 text-muted-foreground">
+    <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {new Date().getFullYear()} Navindu Amerasinghe. All rights reserved.</p>
+      <ul className="flex flex-wrap gap-6">
+        {links.map((link) => (
+          <li key={link.label}>
+            <a href={link.href} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-primary hover:underline">
+              {link.label}
             </a>
-            <a
-               href="https://www.linkedin.com/in/navindu-amerasinghe/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
-              aria-label="LinkedIn"
-            >
-              <Linkedin size={18} />
-            </a>
-            <a
-              href="https://medium.com/@navinduamerasinghe"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
-              aria-label="PenLine"
-            >
-              <PenLine size={18} />
-            </a>
-            <a
-              href="https://stories-by-navindu.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
-              aria-label="Stories"
-            >
-              <BookOpen size={18} />
-            </a>
-          </div>
-
-          <div className="flex items-center gap-1 text-sm text-muted-foreground">
-           Created By © Navindu Amerasinghe. {currentYear} All rights reserved
-            {/* <span className="font-mono text-primary ml-1">{"</>"}</span> */}
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
-};
+          </li>
+        ))}
+      </ul>
+    </div>
+  </footer>
+);
 
 export default Footer;

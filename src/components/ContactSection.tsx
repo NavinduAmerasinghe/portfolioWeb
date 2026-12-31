@@ -1,183 +1,141 @@
-import { useState } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { useToast } from "@/hooks/use-toast";
-import { Send, Mail, MapPin, Phone } from "lucide-react";
+import { CONTACT_EMAIL } from "@/config/contact";
+import { sendMessage } from "@/lib/sendMessage";
+
+const emptyForm = { name: "", email: "", subject: "", message: "" };
+
+const fields = [
+  { name: "name", label: "Name", type: "text", autoComplete: "name" },
+  { name: "email", label: "Email", type: "email", autoComplete: "email" },
+  { name: "subject", label: "Subject", type: "text", autoComplete: "off" },
+] as const;
 
 const ContactSection = () => {
-  const { toast } = useToast();
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const [form, setForm] = useState(emptyForm);
+  const [website, setWebsite] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
 
-  // Opens the visitor's email app with the message filled in.
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    // Hidden field: people leave it empty, spam bots fill it in.
+    if (website || status === "sending") return;
 
-    const subject = encodeURIComponent(`Website message from ${formData.name}`);
-    const body = encodeURIComponent(
-      `${formData.message}\r\n\r\n${formData.name}\r\n${formData.email}`
-    );
-    window.location.href = `mailto:navinduamerasinghe@gmail.com?subject=${subject}&body=${body}`;
-
-    toast({
-      title: "Opening your email app",
-      description:
-        "Press send there to finish. If nothing opens, write to navinduamerasinghe@gmail.com.",
-    });
+    setStatus("sending");
+    try {
+      await sendMessage(form);
+      setForm(emptyForm);
+      setStatus("sent");
+    } catch (error) {
+      console.error("Contact form:", error);
+      setStatus("failed");
+    }
   };
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }));
-  };
+  const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(
+    form.message
+  )}`;
 
   return (
-    <section id="contact" className="py-20 lg:py-32 bg-secondary/30 relative">
-      <div className="absolute right-10 top-10 code-decoration">
-        {/* {"// let's connect"} */}
-      </div>
-      
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Get In <span className="text-gradient">Touch</span>
+    <section id="contact" aria-labelledby="contact-title" className="contact-glow border-t py-16 lg:py-24">
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-2 lg:gap-20">
+        <div>
+          <h2 id="contact-title" className="text-3xl font-bold tracking-tight sm:text-4xl">
+            Get in touch
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Have a project in mind or just want to chat? I'd love to hear from you!
+          <p className="mt-4 max-w-md text-lg text-muted-foreground">
+            I'm currently open to new opportunities and interesting projects. Whether you
+            have a question or just want to say hi, my inbox is always open. I'll try my
+            best to get back to you!
           </p>
-          <div className="w-20 h-1 bg-gradient-primary mx-auto mt-4 rounded-full" />
+          <ul className="mt-8 space-y-4 text-lg">
+            <li className="flex items-center gap-3">
+              <Mail size={20} aria-hidden="true" className="shrink-0 text-primary" />
+              <a href={`mailto:${CONTACT_EMAIL}`} className="break-all underline underline-offset-4">
+                {CONTACT_EMAIL}
+              </a>
+            </li>
+            <li className="flex items-center gap-3">
+              <Phone size={20} aria-hidden="true" className="shrink-0 text-primary" />
+              <a href="tel:+358449508069" className="underline underline-offset-4">
+                +358 44 950 8069
+              </a>
+            </li>
+            <li className="flex items-center gap-3">
+              <MapPin size={20} aria-hidden="true" className="shrink-0 text-primary" />
+              Tampere, Finland
+            </li>
+          </ul>
         </div>
 
-        <div className="max-w-5xl mx-auto grid lg:grid-cols-2 gap-12">
-          {/* Contact Info */}
-          <div className="space-y-8">
-            <div>
-              <h3 className="text-2xl font-semibold mb-6">Let's work together</h3>
-              <p className="text-muted-foreground leading-relaxed mb-8">
-                I'm currently open to new opportunities and interesting projects. 
-                Whether you have a question or just want to say hi, my inbox is 
-                always open. I'll try my best to get back to you!
+        <form onSubmit={handleSubmit} className="space-y-5 panel p-6 sm:p-8">
+          {fields.map((field) => (
+            <div key={field.name}>
+              <label htmlFor={field.name} className="mb-1.5 block font-semibold">
+                {field.label}
+              </label>
+              <Input
+                id={field.name}
+                name={field.name}
+                type={field.type}
+                autoComplete={field.autoComplete}
+                value={form[field.name]}
+                onChange={handleChange}
+                required
+                className="h-11 bg-background text-base md:text-base"
+              />
+            </div>
+          ))}
+          <div>
+            <label htmlFor="message" className="mb-1.5 block font-semibold">
+              Message
+            </label>
+            <Textarea
+              id="message"
+              name="message"
+              rows={5}
+              value={form.message}
+              onChange={handleChange}
+              required
+              className="bg-background text-base md:text-base"
+            />
+          </div>
+          <div className="hidden" aria-hidden="true">
+            <label htmlFor="website">Website</label>
+            <input
+              id="website"
+              tabIndex={-1}
+              autoComplete="off"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+            />
+          </div>
+
+          <Button type="submit" size="lg" className="w-full" disabled={status === "sending"}>
+            {status === "sending" ? "Sending…" : "Send message"}
+          </Button>
+
+          <div aria-live="polite">
+            {status === "sent" && (
+              <p className="font-semibold text-primary">Message sent. I'll reply to you by email.</p>
+            )}
+            {status === "failed" && (
+              <p className="text-destructive">
+                Your message wasn't sent. Try again, or{" "}
+                <a href={mailto} className="font-semibold underline underline-offset-4">
+                  send it from your email app
+                </a>
+                .
               </p>
-            </div>
-
-            <div className="space-y-4">
-              <div className="flex items-center gap-4">
-                <div className="p-3 rounded-lg bg-primary/10">
-                  <Mail className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Email</p>
-                  <a
-                    href="mailto:navinduamerasinghe@gmail.com"
-                    className="text-foreground hover:text-primary transition-colors"
-                  >
-                    navinduamerasinghe@gmail.com
-                  </a>
-                </div>
-              </div>
-              
-              <div className="flex items-center gap-4">
-                <div className="p-3 rounded-lg bg-primary/10">
-                  <MapPin className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Location</p>
-                  <p className="text-foreground">Tampere, Finland</p>
-                </div>
-              </div>
-              
-              <div className="flex items-center gap-4">
-                <div className="p-3 rounded-lg bg-primary/10">
-                  <Phone className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Phone</p>
-                  <p className="text-foreground">+358 44 950 8069</p>
-                </div>
-              </div>
-            </div>
+            )}
           </div>
-
-          {/* Contact Form */}
-          <div className="bg-card rounded-xl p-8 border border-border shadow-card">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-medium mb-2"
-                >
-                  Name
-                </label>
-                <Input
-                  id="name"
-                  name="name"
-                  type="text"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Your name"
-                  required
-                  className="bg-background"
-                />
-              </div>
-              
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium mb-2"
-                >
-                  Email
-                </label>
-                <Input
-                  id="email"
-                  name="email"
-                  type="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="your@email.com"
-                  required
-                  className="bg-background"
-                />
-              </div>
-              
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium mb-2"
-                >
-                  Message
-                </label>
-                <Textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder="Tell me about your project..."
-                  rows={5}
-                  required
-                  className="bg-background resize-none"
-                />
-              </div>
-              
-              <Button
-                type="submit"
-                variant="hero"
-                size="lg"
-                className="w-full"
-              >
-                <Send size={18} />
-                Write Email
-              </Button>
-            </form>
-          </div>
-        </div>
+        </form>
       </div>
     </section>
   );

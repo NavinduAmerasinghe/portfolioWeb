@@ -1,7 +1,5 @@
-import { useState } from "react";
-import { GraduationCap, Award, ExternalLink, Calendar } from "lucide-react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Button } from "@/components/ui/button";
+import Disclosure from "@/components/Disclosure";
+import Section from "@/components/Section";
 
 interface TimelineItem {
   id: string;
@@ -67,7 +65,6 @@ const certificationsData: TimelineItem[] = [
       "Troubleshooting and debugging techniques",
       "Automation concepts for IT workflows",
     ],
-    // link: { label: "View Certificate", url: "#" },
   },
   {
     id: "cs50-ai",
@@ -81,7 +78,6 @@ const certificationsData: TimelineItem[] = [
       "Machine learning basics and model evaluation",
       "Hands-on Python assignments and problem solving",
     ],
-    // link: { label: "View Certificate", url: "#" },
   },
   {
     id: "azure-path",
@@ -97,7 +93,6 @@ const certificationsData: TimelineItem[] = [
       "MS-900 (Microsoft 365 Fundamentals)",
       "MS-102 (Microsoft 365 Administrator)",
     ],
-    // link: { label: "Microsoft Learn", url: "#" },
   },
   {
     id: "docker-cka",
@@ -111,7 +106,6 @@ const certificationsData: TimelineItem[] = [
       "Kubernetes workloads, networking, and storage basics",
       "Cluster operations and deployment workflows",
     ],
-    // link: { label: "Learning Track", url: "#" },
   },
   {
     id: "ml-dl-python",
@@ -125,179 +119,48 @@ const certificationsData: TimelineItem[] = [
       "Neural networks and training workflows",
       "Practical model experimentation in Python",
     ],
-    // link: { label: "Course Link", url: "#" },
   },
 ];
 
-const QualificationSection = () => {
-  const [activeTab, setActiveTab] = useState("education");
-  const [selectedItem, setSelectedItem] = useState<TimelineItem | null>(
-    educationData[0]
-  );
-
-  const currentData =
-    activeTab === "education" ? educationData : certificationsData;
-
-  const handleItemClick = (item: TimelineItem) => {
-    setSelectedItem(item);
-  };
-
-  const handleTabChange = (value: string) => {
-    setActiveTab(value);
-    setSelectedItem(value === "education" ? educationData[0] : certificationsData[0]);
-  };
-
-  return (
-    <section id="qualification" className="py-20 lg:py-32 relative bg-secondary/30">
-      <div className="absolute right-0 top-20 code-decoration">
-        {/* {"// journey.timeline()"} */}
-      </div>
-
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            <span className="text-gradient">Qualification</span>
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            My personal journey through education and certifications
+const QualificationSection = () => (
+  <Section id="qualification" title="Education" intro="Degrees and certifications">
+    <ul className="space-y-10">
+      {educationData.map((item) => (
+        <li key={item.id}>
+          <div className="flex flex-col gap-x-6 sm:flex-row sm:items-baseline sm:justify-between">
+            <h3 className="text-xl font-bold leading-snug">{item.title}</h3>
+            <p className="shrink-0 font-semibold tabular-nums text-muted-foreground">{item.period}</p>
+          </div>
+          <p className="font-medium">
+            {item.link ? (
+              <a href={item.link.url} target="_blank" rel="noopener noreferrer" className="text-link">
+                {item.institution}
+              </a>
+            ) : (
+              item.institution
+            )}
           </p>
-          <div className="w-20 h-1 bg-gradient-primary mx-auto mt-4 rounded-full" />
-        </div>
+          <p className="mt-3 max-w-3xl text-muted-foreground">{item.description}</p>
+          <ul className="mt-3 max-w-3xl list-disc space-y-1.5 pl-5 text-muted-foreground marker:text-primary/50">
+            {item.highlights.map((highlight) => (
+              <li key={highlight}>{highlight}</li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
 
-        <Tabs
-          value={activeTab}
-          onValueChange={handleTabChange}
-          className="max-w-4xl mx-auto"
-        >
-          <TabsList className="grid w-full max-w-md mx-auto grid-cols-2 mb-12 bg-secondary/50">
-            <TabsTrigger
-              value="education"
-              className="flex items-center gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
-            >
-              <GraduationCap className="w-4 h-4" />
-              Education
-            </TabsTrigger>
-
-            <TabsTrigger
-              value="certifications"
-              className="flex items-center gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
-            >
-              <Award className="w-4 h-4" />
-              Certifications
-            </TabsTrigger>
-          </TabsList>
-
-          <TabsContent value={activeTab} className="mt-0">
-            <div className="grid lg:grid-cols-2 gap-8">
-              {/* Timeline */}
-              <div className="relative">
-                <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-border" />
-
-                <div className="space-y-8">
-                  {currentData.map((item) => (
-                    <div
-                      key={item.id}
-                      className={`relative pl-12 cursor-pointer group transition-all duration-300 ${
-                        selectedItem?.id === item.id
-                          ? "opacity-100"
-                          : "opacity-60 hover:opacity-100"
-                      }`}
-                      onClick={() => handleItemClick(item)}
-                      onKeyDown={(e) => e.key === "Enter" && handleItemClick(item)}
-                      tabIndex={0}
-                      role="button"
-                      aria-pressed={selectedItem?.id === item.id}
-                    >
-                      <div
-                        className={`absolute left-0 top-1 w-8 h-8 rounded-full border-2 flex items-center justify-center transition-all duration-300 ${
-                          selectedItem?.id === item.id
-                            ? "bg-primary border-primary scale-110"
-                            : "bg-background border-border group-hover:border-primary/50"
-                        }`}
-                      >
-                        <div
-                          className={`w-2 h-2 rounded-full transition-colors duration-300 ${
-                            selectedItem?.id === item.id
-                              ? "bg-primary-foreground"
-                              : "bg-primary"
-                          }`}
-                        />
-                      </div>
-
-                      <div
-                        className={`p-4 rounded-xl border transition-all duration-300 ${
-                          selectedItem?.id === item.id
-                            ? "bg-card border-primary shadow-glow"
-                            : "bg-card/50 border-border hover:border-primary/30"
-                        }`}
-                      >
-                        <h3 className="font-bold text-foreground mb-1">
-                          {item.title}
-                        </h3>
-                        <p className="text-primary text-sm font-medium mb-2">
-                          {item.institution}
-                        </p>
-                        <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                          <Calendar className="w-3 h-3" />
-                          {item.period}
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Description Panel */}
-              <div className="lg:sticky lg:top-24 h-fit">
-                {selectedItem && (
-                  <div
-                    key={selectedItem.id}
-                    className="bg-card rounded-xl p-6 border border-border animate-fade-in"
-                  >
-                    <h3 className="text-xl font-bold text-foreground mb-2">
-                      {selectedItem.title}
-                    </h3>
-                    <p className="text-primary font-medium mb-4">
-                      {selectedItem.institution}
-                    </p>
-                    <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                      {selectedItem.description}
-                    </p>
-
-                    <div className="space-y-3 mb-6">
-                      {selectedItem.highlights.map((highlight, index) => (
-                        <div
-                          key={index}
-                          className="flex items-start gap-3 text-sm"
-                          style={{ animationDelay: `${index * 100}ms` }}
-                        >
-                          <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
-                          <span className="text-foreground/80">{highlight}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {selectedItem.link && (
-                      <Button variant="outline" size="sm" asChild>
-                        <a
-                          href={selectedItem.link.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <ExternalLink className="w-4 h-4 mr-2" />
-                          {selectedItem.link.label}
-                        </a>
-                      </Button>
-                    )}
-                  </div>
-                )}
-              </div>
-            </div>
-          </TabsContent>
-        </Tabs>
-      </div>
-    </section>
-  );
-};
+    <h3 className="mb-4 mt-14 text-2xl font-bold">Certifications</h3>
+    {certificationsData.map((item) => (
+      <Disclosure
+        key={item.id}
+        title={item.title}
+        subtitle={`${item.institution}, ${item.period.toLowerCase()}`}
+        description={item.description}
+        points={item.highlights}
+      />
+    ))}
+  </Section>
+);
 
 export default QualificationSection;
