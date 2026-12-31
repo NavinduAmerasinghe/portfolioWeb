@@ -6,7 +6,7 @@ const links = [
 ];
 
 const Footer = () => (
-  <footer className="border-t bg-background py-8 text-muted-foreground">
+  <footer className="border-t bg-background pb-24 pt-8 text-muted-foreground">
     <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 sm:flex-row sm:items-center sm:justify-between">
       <p>© {new Date().getFullYear()} Navindu Amerasinghe. All rights reserved.</p>
       <ul className="flex flex-wrap gap-6">

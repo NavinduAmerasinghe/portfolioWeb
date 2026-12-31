@@ -9,6 +9,7 @@ import QualificationSection from "@/components/QualificationSection";
 import ServicesSection from "@/components/ServicesSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import ChatWidget from "@/components/ChatWidget";
 
 const Index = () => (
   <div className="min-h-screen bg-background text-foreground">
@@ -25,6 +26,7 @@ const Index = () => (
       <ContactSection />
     </main>
     <Footer />
+    <ChatWidget />
   </div>
 );
 
